@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Note URL & Meta Saver",
+  "version": "0.2.0",
+  "description": "note の記事から URL・本文・作成日・著者・ハッシュタグを取得して JSON 保存する拡張機能。",
+  "permissions": ["tabs", "storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://note.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://note.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
